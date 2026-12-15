@@ -1,0 +1,7 @@
+jogo
+*.o
+*.obj
+*.exe
+*.out
+
+.vscode/
