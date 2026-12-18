@@ -22,6 +22,10 @@ int main(void) {
     if (!lerNumero(&n) || n <= 0) {
         printf(LIMPAR);
         mensagem(VERMELHO, "ERRO: Digite um numero maior que zero!\n");
+        free(p1);
+        free(p2);
+        free(aux1);
+        free(aux2);
         return 1;
     }
     printf(LIMPAR);

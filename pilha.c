@@ -108,7 +108,7 @@ void jogar(Pilha **p1, Pilha **p2, Pilha **aux1, Pilha **aux2, int *hasEnded){
         printf("Erro: As pilhas não foram criadas corretamente.\n");
         return;
     }
-    if(!(*p1)->topo || !(*p2)->topo || !(*aux1)->topo || !(*aux2)->topo){
+    if(!(*p1)->topo || !(*p2)->topo){
         printf("Erro: O jogo ainda nao foi iniciado.\n");
         return;
     }
@@ -116,31 +116,35 @@ void jogar(Pilha **p1, Pilha **p2, Pilha **aux1, Pilha **aux2, int *hasEnded){
     printf("%sP1->top = %d; P2->top = %d\n%s", BRANCO, (*p1)->topo->valor, (*p2)->topo->valor, REPOR);
 
     if ((*p1)->topo->valor > (*p2)->topo->valor){
-        printf("O valor do topo da primeira fila é maior que o da segunda.\n");
-        printf("O valor do topo segunda fila será removido...\n");
+        printf("O valor do topo da primeira pilha é maior que o da segunda.\n");
+        printf("O valor do topo segunda pilha será removido...\n");
         pop(p2);
     }else if ((*p1)->topo->valor < (*p2)->topo->valor){
-        printf("O valor do topo da segunda fila é maior que o da primeira.\n");
-        printf("O valor do topo primeira fila será removido...\n");
+        printf("O valor do topo da segunda pilha é maior que o da primeira.\n");
+        printf("O valor do topo primeira pilha será removido...\n");
         pop(p1);
     }else{
-        printf("Os valores no topo das duas filas sao iguais. Comparando auxiliares:\n");
+        printf("Os valores no topo das duas pilhas sao iguais. Comparando auxiliares:\n");
         int a1 = pop(aux1), a2 = pop(aux2);
-        while(a1==a2 && !a1 && !a2){
-            a1 = pop(aux1);
-            a2 = pop(aux2);
-        }
+        printf("Jogador 1 tirou %d; Jogador 2 tirou %d\n", a1, a2);
         if(a1>a2){
             *p1 = push(*p1, a1);
-        }else{
+            printf("O jogador 1 tirou o maior valor e insere-o na sua pilha.\n");
+        }else if(a1<a2){
             *p2 = push(*p2, a2);
+            printf("O jogador 2 tirou o maior valor e insere-o na sua pilha.\n");
+        }else{
+            printf("Os valores tirados sao iguais. Nada e inserido.\n");
         }
+        printf("%sP1->top = %d; P2->top = %d\n%s", BRANCO, (*p1)->topo->valor, (*p2)->topo->valor, REPOR);
     }
-    if(!(*p1)->topo){
+    if(!(*p1)->topo && !(*p2)->topo){
+        mensagem(AZUL, "EMPATE\n");
+        *hasEnded=1;
+    }else if(!(*p1)->topo){
         mensagem(AZUL, "O JOGADOR UM VENCEU O JOGO!\n");
         *hasEnded=1;
-    }
-    else if(!(*p2)->topo){
+    }else if(!(*p2)->topo){
         mensagem(AZUL, "O JOGADOR DOIS VENCEU O JOGO!\n");
         *hasEnded=1;
     }
