@@ -12,6 +12,16 @@ typedef struct p{
     Lista *topo;
 }Pilha;
 
+void mensagem(char *cor, char *msg) {
+    printf("%s%s%s", cor, msg, REPOR);
+}
+
+int lerNumero(int *num) {
+    int c, ok;
+    ok = scanf("%d", num);
+    while ((c = getchar()) != '\n' && c != EOF);
+    return ok == 1;
+}
 
 Pilha *criarPilha(void){
     Pilha *p = (Pilha *)malloc(sizeof(Pilha));
@@ -40,14 +50,26 @@ int pop(Pilha **p){
     free(rem);
     return topo;
 }
+int count(Pilha *p){
+    Pilha *aux = criarPilha();
+    int ans = 0;
+    if(!p || !p->topo) return ans;
+    while (p->topo)
+    {
+        ans++;
+        aux = push(aux, pop(&p));
+    }
+    while (aux->topo)
+    {
+        p = push(p, pop(&aux));
+    }
+    free(aux);
+    return ans;
+}
 
 void iniciarJogo(Pilha **p1, Pilha **p2, Pilha **aux1, Pilha **aux2, int n){
     if(!(*p1) || !(*p2) || !(*aux1) || !(*aux2)){
         printf("Erro: As pilhas não foram criadas corretamente.\n");
-        return;
-    }
-    if(n<=0) {
-        printf("Erro: Tamanho de n deve ser maior que zero.\n");
         return;
     }
     if((*p1)->topo && (*p2)->topo){
@@ -72,14 +94,16 @@ void encerrarJogo(Pilha **p1, Pilha **p2, Pilha **aux1, Pilha **aux2){
         printf("Erro: As pilhas não foram criadas corretamente.\n");
         return;
     }
-    while((*p1)->topo) pop(p1);
-    while((*p2)->topo) pop(p2);
-    while((*aux1)->topo) pop(aux1);
-    while((*aux2)->topo) pop(aux2);
+    if(!(*p1)->topo || !(*p2)->topo || !(*aux1)->topo || !(*aux2)->topo){
+        while((*p1)->topo) pop(p1);
+        while((*p2)->topo) pop(p2);
+        while((*aux1)->topo) pop(aux1);
+        while((*aux2)->topo) pop(aux2);
+    }
     return;
     
 }
-void jogar(Pilha **p1, Pilha **p2, Pilha **aux1, Pilha **aux2){
+void jogar(Pilha **p1, Pilha **p2, Pilha **aux1, Pilha **aux2, int *hasEnded){
     if(!(*p1) || !(*p2) || !(*aux1) || !(*aux2)){
         printf("Erro: As pilhas não foram criadas corretamente.\n");
         return;
@@ -89,7 +113,7 @@ void jogar(Pilha **p1, Pilha **p2, Pilha **aux1, Pilha **aux2){
         return;
     }
 
-    printf("P1: %d; P2: %d\n", (*p1)->topo->valor, (*p2)->topo->valor);
+    printf("%sP1->top = %d; P2->top = %d\n%s", BRANCO, (*p1)->topo->valor, (*p2)->topo->valor, REPOR);
 
     if ((*p1)->topo->valor > (*p2)->topo->valor){
         printf("O valor do topo da primeira fila é maior que o da segunda.\n");
@@ -113,13 +137,15 @@ void jogar(Pilha **p1, Pilha **p2, Pilha **aux1, Pilha **aux2){
         }
     }
     if(!(*p1)->topo){
-        printf("O JOGADOR UM VENCEU O JOGO!\n");
-        encerrarJogo(p1, p2, aux1, aux2);
+        mensagem(AZUL, "O JOGADOR UM VENCEU O JOGO!\n");
+        *hasEnded=1;
     }
     else if(!(*p2)->topo){
-        printf("O JOGADOR DOIS VENCEU O JOGO!\n");
-        encerrarJogo(p1, p2, aux1, aux2);
+        mensagem(AZUL, "O JOGADOR DOIS VENCEU O JOGO!\n");
+        *hasEnded=1;
     }
     return;
 }
+
+
 

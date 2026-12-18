@@ -18,8 +18,12 @@ typedef struct p Pilha;
 Pilha   *criarPilha(void);
 Pilha   *push(Pilha *p, int valor);
 int     pop(Pilha **p);
+int count(Pilha *p);
 void    iniciarJogo(Pilha **p1, Pilha **p2, Pilha **aux1, Pilha **aux2, int n);
-void    jogar(Pilha **p1, Pilha **p2, Pilha **aux1, Pilha **aux2);
+void    jogar(Pilha **p1, Pilha **p2, Pilha **aux1, Pilha **aux2, int *hasEnded);
 void    encerrarJogo(Pilha **p1, Pilha **p2, Pilha **aux1, Pilha **aux2);
 
+
+void mensagem(char *cor, char *msg);
+int lerNumero(int *num);
 #endif

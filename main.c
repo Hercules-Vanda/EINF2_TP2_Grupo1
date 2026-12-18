@@ -1,21 +1,13 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 #include "pilha.h"
 
-void mensagem(char *cor, char *msg) {
-    printf("%s%s%s", cor, msg, REPOR);
-}
-
-int lerNumero(int *num) {
-    int c, ok;
-    ok = scanf("%d", num);
-    while ((c = getchar()) != '\n' && c != EOF);
-    return ok == 1;
-}
 
 int main(void) {
     Pilha   *p1 = criarPilha(), *p2 = criarPilha();
     Pilha   *aux1 = criarPilha(), *aux2 = criarPilha();
-    int     op=0, n=0;
-
+    int     op=0, n=0, hasEnded=0, count1=0, count2=0;
     if (!p1 || !p2 || !aux1 || !aux2) {
         mensagem(VERMELHO, "ERRO: Erro ao alocar memoria!\n");
         free(p1);
@@ -25,46 +17,29 @@ int main(void) {
         return 1;
     }
 
+    mensagem(AZUL, "\t======== JOGO DA PILHA ========\n\n");
+    mensagem(BRANCO, "Digite o numero de valores que cada jogador vai ter para começar:");
+    if (!lerNumero(&n) || n <= 0) {
+        printf(LIMPAR);
+        mensagem(VERMELHO, "ERRO: Digite um numero maior que zero!\n");
+        return 1;
+    }
+    printf(LIMPAR);
+    iniciarJogo(&p1, &p2, &aux1, &aux2, n);
     do {
-        mensagem(AZUL, "\t======== JOGO DA PILHA ========\n\n");
-        mensagem(BRANCO, "1 - Iniciar jogo.\n");
-        mensagem(BRANCO, "2 - Jogar.\n");
-        mensagem(BRANCO, "3 - Encerrar jogo.\n");
-        mensagem(BRANCO, "4 - Sair!\n\n");
-        mensagem(BRANCO, "Escolha uma opcao: ");
-        if (!lerNumero(&op)) op = 0;
-        switch (op)
-        {
-        case 1:
-            printf(LIMPAR);
-            mensagem(BRANCO, "Quantos numeros vai ter cada jogador? ");
-            if (!lerNumero(&n) || n <= 0) {
-                printf(LIMPAR);
-                mensagem(VERMELHO, "ERRO: Digite um numero maior que zero!\n");
-                break;
-            }
-            printf(LIMPAR);
-            iniciarJogo(&p1, &p2, &aux1, &aux2, n);
-            break;
-        case 2:
-            printf(LIMPAR);
-            jogar(&p1, &p2, &aux1, &aux2);
-            printf("\n");
-            break;
-        case 3:
-            printf(LIMPAR);
-            encerrarJogo(&p1, &p2, &aux1, &aux2);
-            mensagem(VERDE, "SUCESSO: Jogo encerrado!\n");
-            break;
-        case 4:
-            mensagem(AZUL, "Saindo...\n");
-            break;
-        default:
-            printf(LIMPAR);
-            mensagem(VERMELHO, "ERRO: Opcao invalida!\n");
-            break;
+        count1 = count(p1);
+        count2 = count(p2);
+        mensagem(BRANCO, "ESTADO ATUAL DO JOGO:\n");
+        printf("%sP1: %d; P2: %d\n", BRANCO, count1, count2);
+        mensagem(BRANCO, "1 - Jogar\n");
+
+        if (!lerNumero(&op)) op = 1;
+        if(op==1){
+            jogar(&p1, &p2, &aux1, &aux2, &hasEnded);
+        }else{
+            mensagem(VERMELHO, "ERRO: Digite '1' para continuar\n");
         }
-    } while (op != 4 && !feof(stdin));
+    } while (!hasEnded);
 
     encerrarJogo(&p1, &p2, &aux1, &aux2);
     free(p1);
