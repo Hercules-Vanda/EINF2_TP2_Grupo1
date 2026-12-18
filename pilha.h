@@ -1,11 +1,3 @@
-#ifndef PILHA_H
-#define PILHA_H
-
-#include <stdio.h>
-#include <stdlib.h>
-#include <time.h>
-
-// cores
 #define REPOR "\033[0m"
 #define LIMPAR "\033c"
 #define VERMELHO "\033[1;31m"
@@ -18,6 +10,8 @@ typedef struct p Pilha;
 
 Pilha   *criarPilha(void);
 Pilha   *push(Pilha *p, int valor);
-Pilha   *pop(Pilha *p);
+int   pop(Pilha **p);
+void iniciarJogo(Pilha **p1, Pilha **p2, Pilha **aux1, Pilha **aux2, int n);
+void encerrarJogo(Pilha **p1, Pilha **p2, Pilha **aux1, Pilha **aux2);
+void jogar(Pilha **p1, Pilha **p2, Pilha **aux1, Pilha **aux2);
 
-#endif
