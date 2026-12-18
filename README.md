@@ -1,6 +1,6 @@
 # EINF2_TP2_Grupo1
 
-2º trabalho prático de Estrutura de Dados I, feito em C com uma pilha.
+2º trabalho prático de Estrutura de Dados I, feito em C: um jogo de dois jogadores com pilhas.
 
 Turma: EINF3_T2 – Engenharia Informática
 
@@ -21,19 +21,30 @@ gcc -Wall -Wextra -Werror -o jogo main.c pilha.c
 
 - `main.c` – menu principal e mensagens para o utilizador
 - `pilha.h` – bibliotecas, cores e declaração dos tipos e funções
-- `pilha.c` – estruturas e implementação da pilha
+- `pilha.c` – estruturas, funções da pilha e do jogo
 
 ## Como funciona
 
-A pilha é uma lista ligada. Cada nó guarda um valor e a ligação para o nó de baixo, e `top` aponta para o último valor que entrou.
+Cada pilha é uma lista ligada. Cada nó guarda um valor e a ligação para o nó de baixo, e `topo` aponta para o último valor que entrou.
 
-As estruturas estão definidas em `pilha.c`, por isso o `main.c` só mexe na pilha através das funções de `pilha.h`. Todas as mensagens ficam no `main.c`, que também conta quantos elementos a pilha tem.
+O jogo usa quatro pilhas: `p1` e `p2`, uma para cada jogador, e duas auxiliares. Ao iniciar, cada jogador recebe N números aleatórios e as auxiliares recebem o dobro.
+
+Em cada jogada comparam-se os topos de `p1` e `p2`:
+
+- se o topo de `p1` for maior, sai o topo de `p2`;
+- se o topo de `p2` for maior, sai o topo de `p1`;
+- se forem iguais, cada jogador tira um número da auxiliar e quem tirar o maior coloca-o na sua pilha.
+
+Ganha quem ficar primeiro com a pilha vazia.
+
+As estruturas estão definidas em `pilha.c`, por isso o `main.c` só mexe nas pilhas através das funções de `pilha.h`.
 
 ## Menu
 
-1. Empilhar. Pede um valor e coloca-o no topo.
-2. Desempilhar. Tira o valor do topo, se a pilha não estiver vazia.
-3. Sair. Liberta a memória da pilha.
+1. Iniciar jogo. Pede o N e enche as pilhas com números aleatórios.
+2. Jogar. Faz uma jogada e mostra os topos e o resultado.
+3. Encerrar jogo. Esvazia as pilhas para poder começar outro.
+4. Sair. Liberta a memória de todas as pilhas.
 
 ## Cores
 
